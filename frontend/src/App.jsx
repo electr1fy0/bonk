@@ -8,7 +8,8 @@ export default function Bonk() {
   const [chats, setChats] = useState([]);
 
   useEffect(() => {
-    const ws = new WebSocket("ws://100.104.215.113:8080");
+    const ip = "localhost"; // for readers: this might not work for multiple devices. i had to hardcode my ip here
+    const ws = new WebSocket(`ws://${ip}:8080`);
     wsRef.current = ws;
     ws.onopen = () => console.log("Connected");
     ws.onclose = () => console.log("Disconnected");
